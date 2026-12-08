@@ -10,8 +10,8 @@ import shap
 import streamlit as st
 
 # Model juara diunduh dari Release v1.1 repo GitHub proyek ini.
-# Hash SHA-256 diverifikasi sebelum model dimuat; unduhan yang
-# tidak cocok dibatalkan dengan pesan error yang jelas.
+# Hash SHA-256 diverifikasi sebelum model dimuat; berkas basi dari
+# versi lama diunduh ulang sekali sebelum dinyatakan gagal.
 URL_MODEL = ("https://github.com/Rifqi-Ai/credit-card-default-prediction"
              "/releases/download/v1.1/model_juara.v1.1.joblib")
 SHA256_MODEL = "4631770e3bdc64627d696803b63b325465476cb60fd8e0774568d17518fd925e"
@@ -35,8 +35,6 @@ def muat_model():
     if not os.path.exists(BERKAS_MODEL):
         unduh_model()
     if hash_model() != SHA256_MODEL:
-        # Berkas lama dari versi sebelumnya bisa tertinggal di
-        # server; unduh ulang sekali sebelum menyerah.
         unduh_model()
     if hash_model() != SHA256_MODEL:
         raise RuntimeError("Hash artefak model tidak cocok dengan SHA-256 yang tercatat; model tidak dimuat.")
@@ -179,7 +177,18 @@ def buat_catatan(baris_mentah):
     if catatan is None:
         catatan = catatan_templat(proba, pendorong, pelindung)
         sumber = "Templat"
-    return proba, keputusan, catatan, sumber
+    return proba, keputusan, catatan, sumber, pendorong, pelindung
+
+
+def tingkat_risiko(proba):
+    if proba >= 0.30:
+        return ("RISIKO TINGGI", "#F87171", 3, "error",
+                "Hubungi dan tangani nasabah ini sekarang, jangan menunggu jatuh tempo.")
+    if proba >= 0.05:
+        return ("RISIKO SEDANG", "#FBBF24", 2, "warning",
+                "Pantau lebih dekat dan ingatkan nasabah sebelum jatuh tempo berikutnya.")
+    return ("RISIKO RENDAH", "#34D399", 1, "success",
+            "Tidak perlu tindakan khusus, cukup pantau seperti biasa.")
 
 
 # Contoh isian awal: nasabah uji berisiko tertinggi pada split
@@ -191,31 +200,42 @@ m = {"LIMIT_BAL": 20000, "EDUCATION": 1,
      "PAY_AMT1": 0, "PAY_AMT2": 0, "PAY_AMT3": 0,
      "PAY_AMT4": 0, "PAY_AMT5": 0, "PAY_AMT6": 0}
 
-st.set_page_config(page_title="Prediksi Gagal Bayar Kartu Kredit")
-st.title("Prediksi Gagal Bayar Kartu Kredit")
-st.markdown("Masukkan data nasabah baru; model menghitung probabilitas, alasan utama, dan catatan analis. Formulir terisi contoh satu nasabah uji berisiko tinggi.")
+st.set_page_config(page_title="Cek Risiko Gagal Bayar Nasabah", layout="wide")
+from neonui import apply_theme
+apply_theme("neon_tokyo")
+st.title("Apakah nasabah ini akan gagal bayar bulan depan?")
+st.caption("Isi data nasabah di sebelah kiri, tekan Cek Risiko, dan hasilnya keluar dalam bahasa sederhana: tingkat risikonya, artinya apa, dan apa yang perlu dilakukan.")
 
-kol1, kol2 = st.columns(2)
-limit_bal = kol1.number_input("Limit kredit (NT$)", value=int(m["LIMIT_BAL"]), step=1000)
-education = kol2.number_input("Pendidikan (1 pascasarjana, 2 sarjana, 3 SMA, 4 lain)", value=int(m["EDUCATION"]), step=1)
+kol_form, kol_hasil = st.columns([5, 6], gap="large")
 
-st.markdown("**Status pembayaran 6 bulan terakhir** (-1 lancar, 0 minimum, 1-9 telat sekian bulan)")
-kol = st.columns(6)
-label_pay = ["Bulan terakhir", "2 bulan lalu", "3 bulan lalu", "4 bulan lalu", "5 bulan lalu", "6 bulan lalu"]
-kunci_pay = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
-pay = [kol[i].number_input(label_pay[i], value=int(m[kunci_pay[i]]), step=1) for i in range(6)]
+with kol_form:
+    st.subheader("Isi data nasabah")
+    limit_bal = st.number_input("Limit kartu (NT$)", value=int(m["LIMIT_BAL"]), step=1000)
+    peta_pendidikan = {1: "Pascasarjana", 2: "Sarjana", 3: "SMA", 4: "Lainnya"}
+    label_pendidikan = st.selectbox("Pendidikan terakhir", list(peta_pendidikan.values()), index=0)
+    education = [k for k, v in peta_pendidikan.items() if v == label_pendidikan][0]
 
-st.markdown("**Tagihan 6 bulan terakhir (NT$)**")
-kol = st.columns(6)
-kunci_bill = ["BILL_AMT1", "BILL_AMT2", "BILL_AMT3", "BILL_AMT4", "BILL_AMT5", "BILL_AMT6"]
-bill = [kol[i].number_input(label_pay[i], value=int(m[kunci_bill[i]]), step=1000, key=f"bill{i}") for i in range(6)]
+    label_pay = ["Bulan terakhir", "2 bulan lalu", "3 bulan lalu", "4 bulan lalu", "5 bulan lalu", "6 bulan lalu"]
+    kunci_pay = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
+    kunci_bill = ["BILL_AMT1", "BILL_AMT2", "BILL_AMT3", "BILL_AMT4", "BILL_AMT5", "BILL_AMT6"]
+    kunci_pamt = ["PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "PAY_AMT4", "PAY_AMT5", "PAY_AMT6"]
 
-st.markdown("**Pembayaran 6 bulan terakhir (NT$)**")
-kol = st.columns(6)
-kunci_pamt = ["PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "PAY_AMT4", "PAY_AMT5", "PAY_AMT6"]
-pamt = [kol[i].number_input(label_pay[i], value=int(m[kunci_pamt[i]]), step=1000, key=f"pamt{i}") for i in range(6)]
+    st.markdown("**Keterlambatan membayar (bulan)**")
+    st.caption("0 berarti tepat waktu, 1 berarti telat 1 bulan, 2 berarti telat 2 bulan, dan seterusnya.")
+    kol = st.columns(3)
+    pay = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pay[i]]), step=1, key=f"pay{i}") for i in range(6)]
 
-if st.button("Nilai Nasabah"):
+    st.markdown("**Tagihan per bulan (NT$)**")
+    kol = st.columns(3)
+    bill = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_bill[i]]), step=1000, key=f"bill{i}") for i in range(6)]
+
+    st.markdown("**Yang dibayar per bulan (NT$)**")
+    kol = st.columns(3)
+    pamt = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pamt[i]]), step=1000, key=f"pamt{i}") for i in range(6)]
+
+    cek = st.button("Cek Risiko", type="primary", use_container_width=True)
+
+if cek:
     mentah = {"LIMIT_BAL": limit_bal, "EDUCATION": education}
     for i, k in enumerate(kunci_pay):
         mentah[k] = pay[i]
@@ -223,9 +243,49 @@ if st.button("Nilai Nasabah"):
         mentah[k] = bill[i]
     for i, k in enumerate(kunci_pamt):
         mentah[k] = pamt[i]
-    with st.spinner("Menilai nasabah..."):
-        proba, keputusan, catatan, sumber = buat_catatan(mentah)
-    st.text_input("Probabilitas gagal bayar", value=f"{proba * 100:.1f}%")
-    st.text_input("Keputusan kebijakan", value=keputusan)
-    st.text_area("Catatan analis", value=catatan, height=160)
-    st.text_input("Sumber catatan", value=sumber)
+    with st.spinner("Sedang menilai nasabah..."):
+        st.session_state["hasil"] = buat_catatan(mentah)
+
+with kol_hasil:
+    st.subheader("Hasilnya")
+    if "hasil" not in st.session_state:
+        st.info("Hasil penilaian muncul di sini sesudah kamu menekan tombol Cek Risiko.")
+    else:
+        proba, keputusan, catatan, sumber, pendorong, pelindung = st.session_state["hasil"]
+        kata, warna, segmen_aktif, jenis_kotak, tindakan = tingkat_risiko(proba)
+        segmen = "".join(
+            f'<div style="flex:1;height:12px;border-radius:6px;background:{warna if i < segmen_aktif else "rgba(140,140,140,.35)"}"></div>'
+            for i in range(3))
+        st.markdown(
+            f'<div style="font-size:42px;font-weight:800;color:{warna};line-height:1.1">{kata}</div>'
+            f'<div style="display:flex;gap:6px;margin:10px 0 4px">{segmen}</div>'
+            f'<div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75"><span>Rendah</span><span>Sedang</span><span>Tinggi</span></div>',
+            unsafe_allow_html=True)
+        st.markdown(f"**Artinya:** dari 100 nasabah dengan pola seperti ini, sekitar **{proba * 100:.0f} gagal bayar** bulan depan.")
+        st.markdown(
+            f'<div style="border:1px solid {warna};background:rgba(20,8,24,.85);padding:12px 16px;border-radius:10px;margin:6px 0 2px">'
+            f'<b style="color:{warna}">Yang perlu dilakukan:</b> {tindakan}</div>',
+            unsafe_allow_html=True)
+        if pendorong:
+            st.markdown("**Kenapa dinilai begitu:**")
+            for n, v, s in pendorong[:3]:
+                teks = frasa_alasan(n, v)
+                st.markdown(f"- {teks[0].upper() + teks[1:]}")
+        if pelindung:
+            st.markdown("**Yang meringankan:**")
+            for n, v, s in pelindung[:3]:
+                teks = frasa_alasan(n, v)
+                st.markdown(f"- {teks[0].upper() + teks[1:]}")
+        with st.container(border=True):
+            st.markdown("**Ringkasan analis**")
+            st.write(catatan)
+            st.caption(f"Sumber catatan: {sumber}")
+        with st.expander("Detail teknis (untuk analis)"):
+            st.write(f"Probabilitas gagal bayar: {proba * 100:.1f}%")
+            st.write(f"Keputusan kebijakan: {keputusan} (ambang beku 0,05 dan 0,30 dari kurva biaya data latih)")
+            baris = [{"Faktor": n, "Nilai": v, "Kontribusi SHAP": round(s, 3)} for n, v, s in pendorong + pelindung]
+            if baris:
+                st.dataframe(pd.DataFrame(baris), use_container_width=True, hide_index=True)
+            st.caption("Model Gradient Boosting pada 25 fitur, AUC 0,7813 pada 9.000 nasabah uji.")
+
+st.caption("Demo portofolio, bukan sistem keputusan kredit produksi. Data: UCI Default of Credit Card Clients, Taiwan 2005.")
