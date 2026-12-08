@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediksi Gagal Bayar Kartu Kredit, Studi Kasus</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0e1420; color: #e8edf5; line-height: 1.6; }
+  .bungkus { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { border-bottom: 3px solid #2f81f7; padding-bottom: 18px; margin-bottom: 28px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 34px 0 10px; color: #7db4ff; }
+  p { margin: 8px 0; }
+  .sub { color: #9fb0c7; font-size: 16px; margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #16202f; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #24344d; }
+  th { background: #1b2a41; }
+  tr:last-child td { border-bottom: none; }
+  .kartu { background: #16202f; border: 1px solid #24344d; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .langkah { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .langkah div { flex: 1 1 140px; background: #16202f; border: 1px solid #24344d; border-radius: 8px; padding: 12px 14px; }
+  .langkah b { display: block; color: #7db4ff; margin-bottom: 4px; }
+  iframe { width: 100%; height: 980px; border: 1px solid #24344d; border-radius: 8px; background: #ffffff; }
+  a { color: #7db4ff; }
+  .tautan a { display: inline-block; margin: 4px 14px 4px 0; }
+  footer { margin-top: 40px; color: #9fb0c7; font-size: 14px; border-top: 1px solid #24344d; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="bungkus">
+
+<header>
+  <h1>Prediksi Gagal Bayar Kartu Kredit</h1>
+  <p class="sub">Model risiko kredit ujung ke ujung: gudang data BigQuery, rekayasa fitur, Gradient Boosting dan scorecard WOE, evaluasi kelas perbankan, dan demo inferensi langsung dengan catatan analis LLM.</p>
+</header>
+
+<h2>Ringkasan</h2>
+<p>Perusahaan pembiayaan kehilangan uang ketika nasabah kartu kredit gagal bayar. Proyek ini membangun model yang memprediksi nasabah yang berisiko gagal bayar pada bulan berikutnya, supaya perusahaan bisa bertindak lebih awal: pemantauan ringan untuk risiko sedang dan tindakan intensif untuk risiko tinggi. Setiap prediksi dilengkapi alasan utama berbasis SHAP dan catatan analis yang ditulis LLM hanya dari alasan tersebut.</p>
+<p>Data: pembayaran nyata 30.000 nasabah kartu kredit sebuah bank di Taiwan, April sampai September 2005, dengan target gagal bayar pada Oktober 2005 (laju dasar 22,12 persen).</p>
+
+<h2>Hasil utama (9.000 nasabah uji)</h2>
+<table>
+  <tr><th>Ukuran</th><th>Nilai</th></tr>
+  <tr><td>AUC model juara</td><td>0,7755 (CI 95%: 0,7632 sampai 0,7883)</td></tr>
+  <tr><td>KS</td><td>0,4220 (CI 95%: 0,4012 sampai 0,4469)</td></tr>
+  <tr><td>Gini</td><td>0,5510</td></tr>
+  <tr><td>Skor Brier</td><td>0,1350</td></tr>
+  <tr><td>AUC scorecard WOE</td><td>0,7354</td></tr>
+</table>
+<p>Model juara adalah Gradient Boosting parameter bawaan pada 25 fitur. Scorecard WOE dipertahankan sebagai model penantang yang mudah dijelaskan; selisih AUC keduanya 0,0403.</p>
+
+<h2>Cara kerja</h2>
+<div class="langkah">
+  <div><b>1. Gudang data</b>BigQuery: tabel mentah, SQL pembersihan, tabel bersih, kamus data.</div>
+  <div><b>2. Fitur</b>Satu fungsi rekayasa fitur yang sama untuk pelatihan, evaluasi, dan demo.</div>
+  <div><b>3. Model</b>Baseline, regresi logistik, random forest, gradient boosting, scorecard WOE.</div>
+  <div><b>4. Evaluasi</b>Bootstrap CI, kalibrasi, kurva biaya, audit keadilan, analisis kesalahan.</div>
+  <div><b>5. Demo</b>Inferensi nasabah baru: probabilitas, alasan SHAP, catatan analis LLM.</div>
+</div>
+
+<h2>Keputusan yang dijaga buktinya</h2>
+<div class="kartu">
+  <p><b>Atribut terlindungi dikeluarkan.</b> Jenis kelamin, status pernikahan, dan usia dibuang dari masukan model sesudah uji ablasi membuktikan sumbangannya nol: selisih AUC model bersih terhadap model penuh adalah minus 0,0002 (CI 95%: minus 0,0019 sampai 0,0018). Atribut itu tetap dipakai untuk mengaudit keadilan hasil.</p>
+  <p><b>Ambang dibekukan sebelum menyentuh data uji.</b> Ambang kebijakan diturunkan dari kurva biaya out-of-fold pada data latih: pemantauan ringan mulai probabilitas 0,05, tindakan intensif mulai 0,30.</p>
+  <p><b>Kejujuran pada segmen sulit.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6742. Model kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini; keterbatasan ini dicatat terbuka di model card.</p>
+</div>
+
+<h2>Demo langsung</h2>
+<p>Formulir di bawah terisi contoh satu nasabah uji berisiko tinggi. Tekan Nilai Nasabah: contoh itu menghasilkan probabilitas 88,2 persen dan keputusan tindakan intensif. Ganti nilainya untuk menilai nasabah lain.</p>
+<iframe src="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app/?embed=true" title="Demo prediksi gagal bayar kartu kredit" loading="lazy"></iframe>
+<p>Demo juga bisa dibuka langsung di <a href="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app">Streamlit</a>.</p>
+
+<h2>Tautan</h2>
+<p class="tautan">
+  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction">Repo GitHub dan notebook</a>
+  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/blob/main/MODEL_CARD.md">Model card</a>
+  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/releases/tag/v1.0">Release v1.0 (artefak model)</a>
+  <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Dataset UCI</a>
+</p>
+
+<footer>
+  Dataset: Default of Credit Card Clients, UCI Machine Learning Repository, DOI 10.24432/C55S3H, lisensi CC BY 4.0. Proyek portofolio oleh Muhamad Rifqi Salim.
+</footer>
+
+</div>
+</body>
+</html>
