@@ -210,7 +210,7 @@ kol_form, kol_hasil = st.columns([5, 6], gap="large")
 
 with kol_form:
     st.subheader("Isi data nasabah")
-    limit_bal = st.number_input("Limit kartu (NT$)", value=int(m["LIMIT_BAL"]), step=1000)
+    limit_bal = st.number_input("Limit kartu (NT$)", value=int(m["LIMIT_BAL"]), step=1000, min_value=1, max_value=2000000)
     peta_pendidikan = {1: "Pascasarjana", 2: "Sarjana", 3: "SMA", 4: "Lainnya"}
     label_pendidikan = st.selectbox("Pendidikan terakhir", list(peta_pendidikan.values()), index=0)
     education = [k for k, v in peta_pendidikan.items() if v == label_pendidikan][0]
@@ -223,17 +223,17 @@ with kol_form:
     st.markdown("**Keterlambatan membayar (bulan)**")
     st.caption("0 berarti tepat waktu, 1 berarti telat 1 bulan, 2 berarti telat 2 bulan, dan seterusnya.")
     kol = st.columns(3)
-    pay = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pay[i]]), step=1, key=f"pay{i}") for i in range(6)]
+    pay = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pay[i]]), step=1, key=f"pay{i}", min_value=0, max_value=9) for i in range(6)]
 
     st.markdown("**Tagihan per bulan (NT$)**")
     kol = st.columns(3)
-    bill = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_bill[i]]), step=1000, key=f"bill{i}") for i in range(6)]
+    bill = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_bill[i]]), step=1000, key=f"bill{i}", min_value=0, max_value=2000000) for i in range(6)]
 
     st.markdown("**Yang dibayar per bulan (NT$)**")
     kol = st.columns(3)
-    pamt = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pamt[i]]), step=1000, key=f"pamt{i}") for i in range(6)]
+    pamt = [kol[i % 3].number_input(label_pay[i], value=int(m[kunci_pamt[i]]), step=1000, key=f"pamt{i}", min_value=0, max_value=2000000) for i in range(6)]
 
-    cek = st.button("Cek Risiko", type="primary", use_container_width=True)
+    cek = st.button("Cek Risiko", type="primary", width="stretch")
 
 if cek:
     mentah = {"LIMIT_BAL": limit_bal, "EDUCATION": education}
@@ -285,7 +285,7 @@ with kol_hasil:
             st.write(f"Keputusan kebijakan: {keputusan} (ambang beku 0,05 dan 0,30 dari kurva biaya data latih)")
             baris = [{"Faktor": n, "Nilai": v, "Kontribusi SHAP": round(s, 3)} for n, v, s in pendorong + pelindung]
             if baris:
-                st.dataframe(pd.DataFrame(baris), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(baris), width="stretch", hide_index=True)
             st.caption("Model Gradient Boosting pada 25 fitur, AUC 0,7813 pada 9.000 nasabah uji.")
 
 st.caption("Demo portofolio, bukan sistem keputusan kredit produksi. Data: UCI Default of Credit Card Clients, Taiwan 2005.")
