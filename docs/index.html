@@ -5,83 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prediksi Gagal Bayar Kartu Kredit, Studi Kasus</title>
 <style>
-  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0e1420; color: #e8edf5; line-height: 1.6; }
-  .bungkus { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { border-bottom: 3px solid #2f81f7; padding-bottom: 18px; margin-bottom: 28px; }
-  h1 { font-size: 30px; margin: 0 0 8px; }
-  h2 { font-size: 21px; margin: 34px 0 10px; color: #7db4ff; }
-  p { margin: 8px 0; }
-  .sub { color: #9fb0c7; font-size: 16px; margin: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #16202f; border-radius: 8px; overflow: hidden; }
-  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #24344d; }
-  th { background: #1b2a41; }
-  tr:last-child td { border-bottom: none; }
-  .kartu { background: #16202f; border: 1px solid #24344d; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
-  .langkah { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
-  .langkah div { flex: 1 1 140px; background: #16202f; border: 1px solid #24344d; border-radius: 8px; padding: 12px 14px; }
-  .langkah b { display: block; color: #7db4ff; margin-bottom: 4px; }
-  iframe { width: 100%; height: 980px; border: 1px solid #24344d; border-radius: 8px; background: #ffffff; }
-  a { color: #7db4ff; }
-  .tautan a { display: inline-block; margin: 4px 14px 4px 0; }
-  footer { margin-top: 40px; color: #9fb0c7; font-size: 14px; border-top: 1px solid #24344d; padding-top: 14px; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: #0a0a0b; color: #a6adb7; line-height: 1.65; }
+  .bungkus { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+  nav { position: sticky; top: 14px; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #141518; border: 1px solid #26282d; border-radius: 16px; padding: 10px 18px; margin-top: 14px; }
+  nav .merek { display: flex; align-items: center; gap: 10px; color: #f2f4f6; font-weight: 700; font-size: 15px; }
+  nav .merek .kotak { width: 22px; height: 22px; border-radius: 6px; background: #22d3ee; display: inline-block; }
+  nav .tautan a { color: #9aa1aa; text-decoration: none; font-size: 14px; margin-left: 18px; }
+  nav .tautan a:hover { color: #22d3ee; }
+  .hero { text-align: center; padding: 96px 0 8px; }
+  .pil { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #2a2e35; background: #141518; color: #22d3ee; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pil .titik { width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; }
+  h1 { color: #ffffff; font-size: clamp(38px, 6.5vw, 64px); font-weight: 800; line-height: 1.12; margin: 22px 0 14px; }
+  .sub { max-width: 760px; margin: 0 auto; font-size: 16.5px; }
+  .cta { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 12px; padding: 12px 22px; }
+  .btn-utama { background: #06b6d4; color: #ffffff; box-shadow: 0 0 24px rgba(34, 211, 238, 0.35); }
+  .btn-tepi { background: #1a1c1f; color: #f2f4f6; border: 1px solid #2a2e35; }
+  section { margin-top: 76px; }
+  .kepala-bagian { text-align: center; margin-bottom: 30px; }
+  .eyebrow { color: #22d3ee; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  h2 { color: #ffffff; font-size: clamp(28px, 4vw, 36px); font-weight: 700; margin: 8px 0 0; }
+  .kartu { background: #141517; border: 1px solid #26282d; border-radius: 18px; padding: 26px 28px; margin-bottom: 26px; }
+  .kartu h3 { color: #ffffff; font-size: 21px; font-weight: 700; margin: 6px 0 8px; }
+  .kartu p { margin: 8px 0; font-size: 15.5px; }
+  .ubin-baris { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 6px; }
+  .ubin-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+  .ubin { background: #0e0f12; border: 1px solid #26282d; border-radius: 11px; padding: 15px 16px; }
+  .ubin .label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9aa1aa; }
+  .ubin .nilai { font-size: 23px; font-weight: 800; color: #ffffff; margin-top: 4px; }
+  .ubin .kecil { font-size: 12.5px; color: #9aa1aa; margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { background: #1e2126; border: 1px solid #2a2e35; color: #d1d5db; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 500; }
+  .tahap { display: flex; gap: 16px; padding: 13px 0; border-bottom: 1px solid #26282d; }
+  .tahap:last-child { border-bottom: none; }
+  .tahap .no { color: #22d3ee; font-weight: 800; font-size: 17px; min-width: 34px; }
+  .tahap b { color: #f2f4f6; display: block; font-size: 15.5px; }
+  .tahap span { font-size: 14.5px; }
+  iframe { width: 100%; height: 980px; border: 1px solid #26282d; border-radius: 12px; background: #ffffff; margin-top: 14px; }
+  .aksi { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+  .aksi a { color: #22d3ee; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .sumber a { display: block; color: #22d3ee; text-decoration: none; font-weight: 600; padding: 9px 0; border-bottom: 1px solid #26282d; font-size: 15.5px; }
+  .sumber a:last-child { border-bottom: none; }
+  .sumber a span { color: #a6adb7; font-weight: 400; display: block; font-size: 13.5px; }
+  footer { text-align: center; color: #9aa1aa; font-size: 13.5px; margin-top: 64px; }
+  @media (max-width: 760px) {
+    .ubin-baris { grid-template-columns: 1fr 1fr; }
+    .ubin-dua { grid-template-columns: 1fr; }
+    .hero { padding-top: 64px; }
+    nav .tautan a { margin-left: 12px; }
+  }
 </style>
 </head>
 <body>
 <div class="bungkus">
 
-<header>
+<nav>
+  <div class="merek"><span class="kotak"></span> Muhamad Rifqi Salim</div>
+  <div class="tautan">
+    <a href="#hasil">Hasil</a>
+    <a href="#metode">Metode</a>
+    <a href="#demo">Demo</a>
+    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction">GitHub</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="pil"><span class="titik"></span> Proyek Machine Learning · Risiko Kredit</span>
   <h1>Prediksi Gagal Bayar Kartu Kredit</h1>
-  <p class="sub">Model risiko kredit ujung ke ujung: gudang data BigQuery, rekayasa fitur, Gradient Boosting dan scorecard WOE, evaluasi kelas perbankan, dan demo inferensi langsung dengan catatan analis LLM.</p>
-</header>
-
-<h2>Ringkasan</h2>
-<p>Perusahaan pembiayaan kehilangan uang ketika nasabah kartu kredit gagal bayar. Proyek ini membangun model yang memprediksi nasabah yang berisiko gagal bayar pada bulan berikutnya, supaya perusahaan bisa bertindak lebih awal: pemantauan ringan untuk risiko sedang dan tindakan intensif untuk risiko tinggi. Setiap prediksi dilengkapi alasan utama berbasis SHAP dan catatan analis yang ditulis LLM hanya dari alasan tersebut.</p>
-<p>Data: pembayaran nyata 30.000 nasabah kartu kredit sebuah bank di Taiwan, April sampai September 2005, dengan target gagal bayar pada Oktober 2005 (laju dasar 22,12 persen).</p>
-
-<h2>Hasil utama (9.000 nasabah uji)</h2>
-<table>
-  <tr><th>Ukuran</th><th>Nilai</th></tr>
-  <tr><td>AUC model juara</td><td>0,7755 (CI 95%: 0,7632 sampai 0,7883)</td></tr>
-  <tr><td>KS</td><td>0,4220 (CI 95%: 0,4012 sampai 0,4469)</td></tr>
-  <tr><td>Gini</td><td>0,5510</td></tr>
-  <tr><td>Skor Brier</td><td>0,1350</td></tr>
-  <tr><td>AUC scorecard WOE</td><td>0,7354</td></tr>
-</table>
-<p>Model juara adalah Gradient Boosting parameter bawaan pada 25 fitur. Scorecard WOE dipertahankan sebagai model penantang yang mudah dijelaskan; selisih AUC keduanya 0,0403.</p>
-
-<h2>Cara kerja</h2>
-<div class="langkah">
-  <div><b>1. Gudang data</b>BigQuery: tabel mentah, SQL pembersihan, tabel bersih, kamus data.</div>
-  <div><b>2. Fitur</b>Satu fungsi rekayasa fitur yang sama untuk pelatihan, evaluasi, dan demo.</div>
-  <div><b>3. Model</b>Baseline, regresi logistik, random forest, gradient boosting, scorecard WOE.</div>
-  <div><b>4. Evaluasi</b>Bootstrap CI, kalibrasi, kurva biaya, audit keadilan, analisis kesalahan.</div>
-  <div><b>5. Demo</b>Inferensi nasabah baru: probabilitas, alasan SHAP, catatan analis LLM.</div>
+  <p class="sub">Model risiko kredit ujung ke ujung yang memprediksi nasabah yang berisiko gagal bayar pada bulan berikutnya, lengkap dengan alasan SHAP per nasabah dan catatan analis yang ditulis LLM dari alasan tersebut.</p>
+  <div class="cta">
+    <a class="btn btn-utama" href="#demo">Coba Demo Langsung</a>
+    <a class="btn btn-tepi" href="https://github.com/Rifqi-Ai/credit-card-default-prediction">Lihat Repo GitHub</a>
+  </div>
 </div>
 
-<h2>Keputusan yang dijaga buktinya</h2>
-<div class="kartu">
-  <p><b>Atribut terlindungi dikeluarkan.</b> Jenis kelamin, status pernikahan, dan usia dibuang dari masukan model sesudah uji ablasi membuktikan sumbangannya nol: selisih AUC model bersih terhadap model penuh adalah minus 0,0002 (CI 95%: minus 0,0019 sampai 0,0018). Atribut itu tetap dipakai untuk mengaudit keadilan hasil.</p>
-  <p><b>Ambang dibekukan sebelum menyentuh data uji.</b> Ambang kebijakan diturunkan dari kurva biaya out-of-fold pada data latih: pemantauan ringan mulai probabilitas 0,05, tindakan intensif mulai 0,30.</p>
-  <p><b>Kejujuran pada segmen sulit.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6742. Model kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini; keterbatasan ini dicatat terbuka di model card.</p>
-</div>
+<section id="hasil">
+  <div class="kartu">
+    <div class="eyebrow">Hasil Utama · Data Uji 9.000 Nasabah</div>
+    <h3>Gradient Boosting pada 25 fitur, dievaluasi seperti model perbankan</h3>
+    <div class="ubin-baris">
+      <div class="ubin"><div class="label">AUC Model Juara</div><div class="nilai">0,7755</div><div class="kecil">CI 95%: 0,7632 sampai 0,7883</div></div>
+      <div class="ubin"><div class="label">KS</div><div class="nilai">0,4220</div><div class="kecil">CI 95%: 0,4012 sampai 0,4469</div></div>
+      <div class="ubin"><div class="label">Gini</div><div class="nilai">0,5510</div><div class="kecil">Dua kali AUC dikurangi satu</div></div>
+      <div class="ubin"><div class="label">Skor Brier</div><div class="nilai">0,1350</div><div class="kecil">Batas konstan pembanding: 0,1723</div></div>
+    </div>
+    <p>Atribut terlindungi (jenis kelamin, status pernikahan, usia) dikeluarkan dari masukan model sesudah uji ablasi membuktikan sumbangannya nol. Ambang kebijakan dibekukan dari kurva biaya out-of-fold data latih sebelum data uji disentuh: pemantauan ringan mulai probabilitas 0,05, tindakan intensif mulai 0,30.</p>
+    <div class="chips">
+      <span class="chip">Gradient Boosting</span>
+      <span class="chip">Bootstrap CI</span>
+      <span class="chip">Kalibrasi</span>
+      <span class="chip">SHAP</span>
+      <span class="chip">Audit Keadilan</span>
+    </div>
+  </div>
+</section>
 
-<h2>Demo langsung</h2>
-<p>Formulir di bawah terisi contoh satu nasabah uji berisiko tinggi. Tekan Nilai Nasabah: contoh itu menghasilkan probabilitas 88,2 persen dan keputusan tindakan intensif. Ganti nilainya untuk menilai nasabah lain.</p>
-<iframe src="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app/?embed=true" title="Demo prediksi gagal bayar kartu kredit" loading="lazy"></iframe>
-<p>Demo juga bisa dibuka langsung di <a href="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app">Streamlit</a>.</p>
+<section id="metode">
+  <div class="kepala-bagian">
+    <div class="eyebrow">Metode</div>
+    <h2>Masalah, Data, dan Cara Kerja</h2>
+  </div>
 
-<h2>Tautan</h2>
-<p class="tautan">
-  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction">Repo GitHub dan notebook</a>
-  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/blob/main/MODEL_CARD.md">Model card</a>
-  <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/releases/tag/v1.0">Release v1.0 (artefak model)</a>
-  <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Dataset UCI</a>
-</p>
+  <div class="kartu">
+    <div class="eyebrow">Masalah dan Data</div>
+    <h3>Siapa yang akan gagal bayar bulan depan?</h3>
+    <p>Perusahaan pembiayaan kehilangan uang ketika nasabah kartu kredit gagal bayar. Model ini memberi skor risiko lebih awal supaya perusahaan bisa bertindak bertingkat: memantau yang berisiko sedang dan menangani intensif yang berisiko tinggi. Data adalah pembayaran nyata nasabah sebuah bank di Taiwan dari April sampai September 2005, dengan target gagal bayar pada Oktober 2005.</p>
+    <div class="ubin-dua">
+      <div class="ubin"><div class="label">Nasabah Tercatat</div><div class="nilai">30.000</div><div class="kecil">23 fitur perilaku dan profil</div></div>
+      <div class="ubin"><div class="label">Laju Dasar Gagal Bayar</div><div class="nilai">22,12%</div><div class="kecil">6.636 dari 30.000 nasabah</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip">Dataset UCI</span>
+      <span class="chip">BigQuery</span>
+      <span class="chip">SQL</span>
+      <span class="chip">Python</span>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <div class="eyebrow">Cara Kerja</div>
+    <h3>Pipeline lima tahap</h3>
+    <div class="tahap"><div class="no">01</div><div><b>Gudang data</b><span>BigQuery: tabel mentah, SQL pembersihan, tabel bersih, dan kamus data.</span></div></div>
+    <div class="tahap"><div class="no">02</div><div><b>Rekayasa fitur</b><span>Satu fungsi fitur yang sama persis untuk pelatihan, evaluasi, dan demo.</span></div></div>
+    <div class="tahap"><div class="no">03</div><div><b>Model</b><span>Baseline, regresi logistik, random forest, gradient boosting, dan scorecard WOE.</span></div></div>
+    <div class="tahap"><div class="no">04</div><div><b>Evaluasi</b><span>Interval kepercayaan bootstrap, kalibrasi, kurva biaya, audit keadilan, analisis kesalahan.</span></div></div>
+    <div class="tahap"><div class="no">05</div><div><b>Demo inferensi</b><span>Nasabah baru dinilai langsung: probabilitas, alasan SHAP, catatan analis LLM.</span></div></div>
+  </div>
+
+  <div class="kartu">
+    <div class="eyebrow">Model dan Evaluasi</div>
+    <h3>Model juara melawan scorecard penantang</h3>
+    <p>Scorecard WOE adalah standar industri perbankan yang mudah dijelaskan poin demi poin. Ia dipertahankan sebagai model penantang, tetapi selisih AUC 0,0403 membuat Gradient Boosting ditetapkan sebagai model pengambil keputusan, dan semua alasan nasabah hanya berasal dari model itu.</p>
+    <div class="ubin-dua">
+      <div class="ubin"><div class="label">AUC Scorecard WOE</div><div class="nilai">0,7354</div><div class="kecil">Empat fitur WOE, diskala ke poin PDO</div></div>
+      <div class="ubin"><div class="label">Selisih AUC</div><div class="nilai">+0,0403</div><div class="kecil">Untuk Gradient Boosting sebagai penentu</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip">Scorecard WOE</span>
+      <span class="chip">Skala PDO</span>
+      <span class="chip">Model Card</span>
+      <span class="chip">Log Eksperimen</span>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <div class="eyebrow">Keputusan yang Dijaga Buktinya</div>
+    <h3>Tiga keputusan, tiga bukti</h3>
+    <p><b style="color:#f2f4f6;">Atribut terlindungi dikeluarkan.</b> Uji ablasi berpasangan menunjukkan selisih AUC model bersih terhadap model penuh sebesar minus 0,0002 (CI 95%: minus 0,0019 sampai 0,0018), jadi atribut itu hanya dipakai untuk mengaudit hasil.</p>
+    <p><b style="color:#f2f4f6;">Ambang dibekukan lebih dulu.</b> Ambang 0,05 dan 0,30 diturunkan dari prediksi out-of-fold data latih, bukan dari data uji, supaya angka uji tetap jujur.</p>
+    <p><b style="color:#f2f4f6;">Keterbatasan diakui terbuka.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6742. Model ini kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini.</p>
+    <div class="ubin-dua">
+      <div class="ubin"><div class="label">Selisih AUC Ablasi</div><div class="nilai">−0,0002</div><div class="kecil">CI 95% memuat nol, biaya nol</div></div>
+      <div class="ubin"><div class="label">AUC Segmen Belum Telat</div><div class="nilai">0,6742</div><div class="kecil">Dari 6.993 nasabah uji di segmen itu</div></div>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <div class="eyebrow">Rekomendasi</div>
+    <h3>Untuk perusahaan pembiayaan</h3>
+    <p>Gunakan model untuk mengurutkan antrean penanganan, bukan menggantikan penilaian analis: pemantauan ringan mulai probabilitas 0,05, tindakan intensif mulai 0,30, dan setiap keputusan wajib disertai alasan SHAP nasabah yang bersangkutan.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="kepala-bagian">
+    <div class="eyebrow">Demo Langsung</div>
+    <h2>Nilai Nasabah Baru Sekarang</h2>
+  </div>
+  <div class="kartu">
+    <p>Formulir ini terisi contoh satu nasabah uji berisiko tinggi. Tekan Nilai Nasabah: contoh itu menghasilkan probabilitas 88,2 persen dan keputusan tindakan intensif, dengan catatan analis dari Groq. Ganti nilainya untuk menilai nasabah lain.</p>
+    <iframe src="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app/?embed=true" title="Demo prediksi gagal bayar kartu kredit" loading="lazy"></iframe>
+    <div class="aksi">
+      <a href="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app">Buka demo di Streamlit</a>
+      <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/blob/main/demo/streamlit_app.py">Lihat kode demo</a>
+    </div>
+  </div>
+</section>
+
+<section id="sumber">
+  <div class="kepala-bagian">
+    <div class="eyebrow">Sumber</div>
+    <h2>Verifikasi Sendiri</h2>
+  </div>
+  <div class="kartu sumber">
+    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction">Repo GitHub<span>Notebook bersih 01 sampai 06, SQL, kamus data, dan kode demo</span></a>
+    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/blob/main/MODEL_CARD.md">Model Card<span>Dokumentasi model: data, evaluasi, keadilan, dan keterbatasan</span></a>
+    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/releases/tag/v1.0">Release v1.0<span>Artefak model terlatih dan indeks split yang dibekukan</span></a>
+    <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Dataset UCI<span>Default of Credit Card Clients, DOI 10.24432/C55S3H, lisensi CC BY 4.0</span></a>
+  </div>
+</section>
 
 <footer>
-  Dataset: Default of Credit Card Clients, UCI Machine Learning Repository, DOI 10.24432/C55S3H, lisensi CC BY 4.0. Proyek portofolio oleh Muhamad Rifqi Salim.
+  Proyek portofolio oleh Muhamad Rifqi Salim. Dataset: Default of Credit Card Clients, UCI Machine Learning Repository.
 </footer>
 
 </div>
