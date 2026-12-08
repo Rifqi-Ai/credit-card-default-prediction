@@ -1,3 +1,4 @@
+import hashlib
 import os
 import time
 
@@ -8,9 +9,12 @@ import requests
 import shap
 import streamlit as st
 
-# Model juara diunduh dari Release v1.0 repo GitHub proyek ini.
+# Model juara diunduh dari Release v1.1 repo GitHub proyek ini.
+# Hash SHA-256 diverifikasi sebelum model dimuat; unduhan yang
+# tidak cocok dibatalkan dengan pesan error yang jelas.
 URL_MODEL = ("https://github.com/Rifqi-Ai/credit-card-default-prediction"
-             "/releases/download/v1.0/model_juara.joblib")
+             "/releases/download/v1.1/model_juara.v1.1.joblib")
+SHA256_MODEL = "4631770e3bdc64627d696803b63b325465476cb60fd8e0774568d17518fd925e"
 BERKAS_MODEL = "model_juara.joblib"
 
 
@@ -21,6 +25,10 @@ def muat_model():
         r.raise_for_status()
         with open(BERKAS_MODEL, "wb") as f:
             f.write(r.content)
+    with open(BERKAS_MODEL, "rb") as f:
+        hash_aktual = hashlib.sha256(f.read()).hexdigest()
+    if hash_aktual != SHA256_MODEL:
+        raise RuntimeError("Hash artefak model tidak cocok dengan SHA-256 yang tercatat; model tidak dimuat.")
     return joblib.load(BERKAS_MODEL)
 
 
@@ -163,12 +171,12 @@ def buat_catatan(baris_mentah):
     return proba, keputusan, catatan, sumber
 
 
-# Contoh isian awal: satu nasabah uji berisiko tinggi dari data uji
-# (posisi 615 pada split beku), probabilitas terverifikasi 88,2 persen.
-m = {"LIMIT_BAL": 330000, "EDUCATION": 2,
-     "PAY_0": 8, "PAY_2": 7, "PAY_3": 6, "PAY_4": 5, "PAY_5": 4, "PAY_6": 3,
-     "BILL_AMT1": 377779, "BILL_AMT2": 372355, "BILL_AMT3": 365250,
-     "BILL_AMT4": 358145, "BILL_AMT5": 352121, "BILL_AMT6": 346216,
+# Contoh isian awal: nasabah uji berisiko tertinggi pada split
+# beku v1.1 (posisi 2425), probabilitas terverifikasi 85,8 persen.
+m = {"LIMIT_BAL": 20000, "EDUCATION": 1,
+     "PAY_0": 3, "PAY_2": 2, "PAY_3": 2, "PAY_4": 7, "PAY_5": 7, "PAY_6": 7,
+     "BILL_AMT1": 2400, "BILL_AMT2": 2400, "BILL_AMT3": 2400,
+     "BILL_AMT4": 2400, "BILL_AMT5": 2400, "BILL_AMT6": 2400,
      "PAY_AMT1": 0, "PAY_AMT2": 0, "PAY_AMT3": 0,
      "PAY_AMT4": 0, "PAY_AMT5": 0, "PAY_AMT6": 0}
 
