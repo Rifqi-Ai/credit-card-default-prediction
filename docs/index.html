@@ -223,8 +223,8 @@
       <div class="ubin-baris">
         <div class="ubin"><div class="label">AUC</div><div class="nilai">0,7813</div><div class="kecil">CI 95%: 0,7690 sampai 0,7929</div></div>
         <div class="ubin"><div class="label">KS</div><div class="nilai">0,4257</div><div class="kecil">CI 95%: 0,4059 sampai 0,4522</div></div>
-        <div class="ubin"><div class="label">Gini</div><div class="nilai">0,5626</div><div class="kecil">Zona hijau Siddiqi, di lantainya</div></div>
-        <div class="ubin"><div class="label">Skor Brier</div><div class="nilai">0,1350</div><div class="kecil">Kalibrasi slope 0,9829</div></div>
+        <div class="ubin"><div class="label">Gini</div><div class="nilai">0,5626</div><div class="kecil">Zona hijau Siddiqi</div></div>
+        <div class="ubin"><div class="label">Skor Brier</div><div class="nilai">0,1350</div><div class="kecil">Kalibrasi slope 0,9814</div></div>
       </div>
       <p>Model penentu: parameter bawaan, 25 fitur bersih tanpa atribut terlindungi, dilatih pada 21.000 nasabah dan diuji sekali pada 9.000 nasabah.</p>
     </div>
@@ -235,19 +235,19 @@
         <div class="ubin"><div class="label">Recall di 0,5</div><div class="nilai">0,3687</div><div class="kecil">Presisi 0,6486</div></div>
         <div class="ubin"><div class="label">Skala Poin</div><div class="nilai">PDO 20</div><div class="kecil">Skor 600 pada odds baik 50 banding 1</div></div>
       </div>
-      <p>Model penantang: regresi logistik di atas nilai WOE, diskala ke poin dengan faktor 28,8539 dan offset 487,1229. Rata-rata skor nasabah uji 529,0.</p>
+      <p>Model penantang: regresi logistik di atas nilai WOE, diskala ke poin dengan faktor 28,8539 dan offset 487,1229. Rata-rata skor nasabah uji 528,9.</p>
     </div>
     <details>
       <summary>Detail metodologi: kalibrasi</summary>
-      <p>Intersep kalibrasi minus 0,0095 dan slope 0,9829, keduanya dekat nilai ideal 0 dan 1. Pada desil risiko teratas, rata-rata prediksi 0,7045 melawan aktual 0,7044. Ada sedikit under-prediksi di pita tengah, tercatat apa adanya di model card.</p>
+      <p>Intersep kalibrasi minus 0,0191 dan slope 0,9814, keduanya dekat nilai ideal 0 dan 1. Pada desil risiko teratas, rata-rata prediksi 0,7131 melawan aktual 0,6944, sedikit over-prediksi di desil teratas, tercatat apa adanya di model card.</p>
     </details>
     <details>
       <summary>Detail metodologi: audit keadilan</summary>
-      <p>Pada ambang beku 0,30, selisih recall antar jenis kelamin 0,0233 dan selisih FPR 0,0254. Pada pendidikan, selisih recall antar kelompok yang terbaca 0,1224, terutama cerminan laju dasar yang berbeda karena AUC antar kelompok hampir sama. Kelompok berusia 50 sampai 60 tahun adalah segmen terlemah dengan AUC 0,7417. Kelompok kecil (di bawah 100 nasabah atau 30 kejadian) ditandai dan tidak dibaca sebagai bukti kuat.</p>
+      <p>Pada ambang beku 0,30, selisih recall antar jenis kelamin 0,0104 dan selisih FPR 0,0248. Pada pendidikan, selisih recall antar kelompok yang terbaca 0,0572, terutama cerminan laju dasar yang berbeda karena AUC antar kelompok hampir sama. Kelompok pendidikan 3 adalah segmen terlemah yang terbaca dengan AUC 0,7469. Kelompok kecil (di bawah 100 nasabah atau 30 kejadian) ditandai dan tidak dibaca sebagai bukti kuat.</p>
     </details>
     <details>
       <summary>Detail metodologi: duplikat dan keterbatasan</summary>
-      <p>Dataset memuat 35 baris duplikat penuh dan 21 kelompok profil identik berlabel bertentangan; 20 dari 9.000 baris uji (0,22 persen) punya kembaran persis di data latih. Semuanya dipertahankan dan diungkap, karena membuangnya mengubah dataset acuan. Data tidak memuat tanggal observasi per baris, jadi validasi out-of-time tidak mungkin dilakukan. Data berasal dari Taiwan tahun 2005.</p>
+      <p>Dataset memuat 35 baris duplikat penuh dan 21 kelompok profil identik berlabel bertentangan; 14 dari 9.000 baris uji (0,16 persen) punya kembaran persis di data latih. Semuanya dipertahankan dan diungkap, karena membuangnya mengubah dataset acuan. Data tidak memuat tanggal observasi per baris, jadi validasi out-of-time tidak mungkin dilakukan. Data berasal dari Taiwan tahun 2005.</p>
     </details>
     <div class="chips">
       <span class="chip">Scorecard WOE</span>
@@ -260,7 +260,7 @@
   <div class="kartu muncul">
     <div class="eyebrow">Keputusan yang Dijaga Buktinya</div>
     <h3>Tiga keputusan, tiga bukti</h3>
-    <p><b style="color:var(--glint);">Atribut terlindungi dikeluarkan.</b> Uji ablasi berpasangan menunjukkan selisih AUC model bersih terhadap model penuh sebesar minus 0,0013 (CI 95%: minus 0,0019 sampai 0,0018), jadi atribut itu hanya dipakai untuk mengaudit hasil.</p>
+    <p><b style="color:var(--glint);">Atribut terlindungi dikeluarkan.</b> Uji ablasi berpasangan menunjukkan selisih AUC model bersih terhadap model penuh sebesar minus 0,0013 (CI 95%: minus 0,0028 sampai 0,0001), jadi atribut itu hanya dipakai untuk mengaudit hasil.</p>
     <p><b style="color:var(--glint);">Ambang dibekukan lebih dulu.</b> Ambang 0,05 dan 0,30 diturunkan dari prediksi out-of-fold data latih, bukan dari data uji, supaya angka uji tetap jujur.</p>
     <p><b style="color:var(--glint);">Keterbatasan diakui terbuka.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6891. Model ini kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini.</p>
     <div class="ubin-dua">
