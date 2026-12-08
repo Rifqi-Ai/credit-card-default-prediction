@@ -18,16 +18,27 @@ SHA256_MODEL = "4631770e3bdc64627d696803b63b325465476cb60fd8e0774568d17518fd925e
 BERKAS_MODEL = "model_juara.joblib"
 
 
+def unduh_model():
+    r = requests.get(URL_MODEL, timeout=120)
+    r.raise_for_status()
+    with open(BERKAS_MODEL, "wb") as f:
+        f.write(r.content)
+
+
+def hash_model():
+    with open(BERKAS_MODEL, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
 @st.cache_resource
 def muat_model():
     if not os.path.exists(BERKAS_MODEL):
-        r = requests.get(URL_MODEL, timeout=120)
-        r.raise_for_status()
-        with open(BERKAS_MODEL, "wb") as f:
-            f.write(r.content)
-    with open(BERKAS_MODEL, "rb") as f:
-        hash_aktual = hashlib.sha256(f.read()).hexdigest()
-    if hash_aktual != SHA256_MODEL:
+        unduh_model()
+    if hash_model() != SHA256_MODEL:
+        # Berkas lama dari versi sebelumnya bisa tertinggal di
+        # server; unduh ulang sekali sebelum menyerah.
+        unduh_model()
+    if hash_model() != SHA256_MODEL:
         raise RuntimeError("Hash artefak model tidak cocok dengan SHA-256 yang tercatat; model tidak dimuat.")
     return joblib.load(BERKAS_MODEL)
 
