@@ -8,13 +8,13 @@
   <g font-family="Segoe UI, Arial, sans-serif">
     <rect x="80" y="450" width="230" height="110" rx="12" fill="#23262B" stroke="#3A4049"/>
     <text x="105" y="495" font-size="20" fill="#8A9096">AUC</text>
-    <text x="105" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,7755</text>
+    <text x="105" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,7813</text>
     <rect x="335" y="450" width="230" height="110" rx="12" fill="#23262B" stroke="#3A4049"/>
     <text x="360" y="495" font-size="20" fill="#8A9096">KS</text>
-    <text x="360" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,4220</text>
+    <text x="360" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,4257</text>
     <rect x="590" y="450" width="230" height="110" rx="12" fill="#23262B" stroke="#3A4049"/>
     <text x="615" y="495" font-size="20" fill="#8A9096">GINI</text>
-    <text x="615" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,5510</text>
+    <text x="615" y="540" font-size="40" font-weight="800" fill="#E6E8EB">0,5626</text>
     <rect x="845" y="450" width="230" height="110" rx="12" fill="#23262B" stroke="#3A4049"/>
     <text x="870" y="495" font-size="20" fill="#8A9096">DEMO</text>
     <text x="870" y="540" font-size="40" font-weight="800" fill="#8FA3C4">Live</text>
