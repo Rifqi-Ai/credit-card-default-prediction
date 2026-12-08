@@ -35,8 +35,10 @@ intensif mulai 0,30.
   ke tabel bersih
 - `kamus-data.md` definisi semua kolom dan kode
 - `MODEL_CARD.md` dokumentasi model gaya standar risiko model
-- `model/model_juara.joblib` artefak model terlatih
+- `demo/` aplikasi Streamlit untuk demo inferensi langsung
 - `requirements.txt` versi pustaka yang dipakai
+- Artefak model terlatih dan indeks split beku ada di
+  Release v1.0 repo ini
 
 ## Data
 
@@ -48,6 +50,8 @@ di Taiwan, April sampai September 2005; target adalah gagal
 bayar pada Oktober 2005 (laju dasar 22,12 persen).
 
 ## Menjalankan demo
+
+Demo langsung: [Streamlit](https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app)
 
 Demo menerima data mentah nasabah baru, menjalankan fungsi
 rekayasa fitur yang sama dengan pelatihan, memprediksi dengan
