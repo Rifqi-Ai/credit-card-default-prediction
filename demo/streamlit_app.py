@@ -204,7 +204,7 @@ st.set_page_config(page_title="Cek Risiko Gagal Bayar Nasabah", layout="wide")
 from neonui import apply_theme
 apply_theme("neon_tokyo")
 st.title("Apakah nasabah ini akan gagal bayar bulan depan?")
-st.caption("Isi data nasabah di sebelah kiri, tekan Cek Risiko, dan hasilnya keluar dalam bahasa sederhana: tingkat risikonya, artinya apa, dan apa yang perlu dilakukan.")
+st.caption("Isi data nasabah, tekan Cek Risiko, dan hasilnya keluar dalam bahasa sederhana: tingkat risikonya, artinya apa, dan apa yang perlu dilakukan.")
 
 kol_form, kol_hasil = st.columns([5, 6], gap="large")
 
