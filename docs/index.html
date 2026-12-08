@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prediksi Gagal Bayar Kartu Kredit, Studi Kasus</title>
-<meta name="description" content="Studi kasus model risiko kredit ujung ke ujung: BigQuery, Gradient Boosting (AUC 0,7755), scorecard WOE, evaluasi perbankan, dan demo inferensi langsung dengan catatan analis LLM.">
+<meta name="description" content="Studi kasus model risiko kredit ujung ke ujung: BigQuery, Gradient Boosting (AUC 0,7813), scorecard WOE, evaluasi perbankan, dan demo inferensi langsung dengan catatan analis LLM.">
 <link rel="canonical" href="https://rifqi-ai.github.io/credit-card-default-prediction/">
 <meta name="theme-color" content="#17191C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prediksi Gagal Bayar Kartu Kredit, Studi Kasus">
-<meta property="og:description" content="Model risiko kredit ujung ke ujung: AUC 0,7755, KS 0,4220, demo inferensi langsung dengan alasan SHAP dan catatan analis LLM.">
+<meta property="og:description" content="Model risiko kredit ujung ke ujung: AUC 0,7813, KS 0,4257, demo inferensi langsung dengan alasan SHAP dan catatan analis LLM.">
 <meta property="og:url" content="https://rifqi-ai.github.io/credit-card-default-prediction/">
 <meta property="og:image" content="https://rifqi-ai.github.io/credit-card-default-prediction/og.svg">
 <meta name="twitter:card" content="summary_large_image">
@@ -160,9 +160,9 @@
     <div class="eyebrow">Hasil Utama · Data Uji 9.000 Nasabah</div>
     <h3>Gradient Boosting pada 25 fitur, dievaluasi seperti model perbankan</h3>
     <div class="ubin-baris">
-      <div class="ubin"><div class="label">AUC Model Juara</div><div class="nilai" data-hitung="0.7755" data-desimal="4">0,7755</div><div class="kecil">CI 95%: 0,7632 sampai 0,7883</div></div>
-      <div class="ubin"><div class="label">KS</div><div class="nilai" data-hitung="0.4220" data-desimal="4">0,4220</div><div class="kecil">CI 95%: 0,4012 sampai 0,4469</div></div>
-      <div class="ubin"><div class="label">Gini</div><div class="nilai" data-hitung="0.5510" data-desimal="4">0,5510</div><div class="kecil">Dua kali AUC dikurangi satu</div></div>
+      <div class="ubin"><div class="label">AUC Model Juara</div><div class="nilai" data-hitung="0.7755" data-desimal="4">0,7813</div><div class="kecil">CI 95%: 0,7690 sampai 0,7929</div></div>
+      <div class="ubin"><div class="label">KS</div><div class="nilai" data-hitung="0.4220" data-desimal="4">0,4257</div><div class="kecil">CI 95%: 0,4059 sampai 0,4522</div></div>
+      <div class="ubin"><div class="label">Gini</div><div class="nilai" data-hitung="0.5510" data-desimal="4">0,5626</div><div class="kecil">Dua kali AUC dikurangi satu</div></div>
       <div class="ubin"><div class="label">Skor Brier</div><div class="nilai" data-hitung="0.1350" data-desimal="4">0,1350</div><div class="kecil">Batas konstan pembanding: 0,1723</div></div>
     </div>
     <p>Atribut terlindungi (jenis kelamin, status pernikahan, usia) dikeluarkan dari masukan model sesudah uji ablasi membuktikan sumbangannya nol. Ambang kebijakan dibekukan dari kurva biaya out-of-fold data latih sebelum data uji disentuh: pemantauan ringan mulai probabilitas 0,05, tindakan intensif mulai 0,30.</p>
@@ -214,25 +214,25 @@
   <div class="kartu muncul">
     <div class="eyebrow">Model dan Evaluasi</div>
     <h3>Dua model, satu penentu</h3>
-    <p>Scorecard WOE adalah standar industri perbankan yang mudah dijelaskan poin demi poin. Ia dipertahankan sebagai model penantang, tetapi selisih AUC 0,0403 membuat Gradient Boosting ditetapkan sebagai model pengambil keputusan, dan semua alasan nasabah hanya berasal dari model itu.</p>
+    <p>Scorecard WOE adalah standar industri perbankan yang mudah dijelaskan poin demi poin. Ia dipertahankan sebagai model penantang, tetapi selisih AUC 0,0396 membuat Gradient Boosting ditetapkan sebagai model pengambil keputusan, dan semua alasan nasabah hanya berasal dari model itu.</p>
     <div class="tab-tombol" role="tablist" aria-label="Perbandingan model">
       <button role="tab" id="tab-gb" aria-selected="true" aria-controls="panel-gb">Gradient Boosting</button>
       <button role="tab" id="tab-sc" aria-selected="false" aria-controls="panel-sc" tabindex="-1">Scorecard WOE</button>
     </div>
     <div role="tabpanel" id="panel-gb" aria-labelledby="tab-gb">
       <div class="ubin-baris">
-        <div class="ubin"><div class="label">AUC</div><div class="nilai">0,7755</div><div class="kecil">CI 95%: 0,7632 sampai 0,7883</div></div>
-        <div class="ubin"><div class="label">KS</div><div class="nilai">0,4220</div><div class="kecil">CI 95%: 0,4012 sampai 0,4469</div></div>
-        <div class="ubin"><div class="label">Gini</div><div class="nilai">0,5510</div><div class="kecil">Zona hijau Siddiqi, di lantainya</div></div>
+        <div class="ubin"><div class="label">AUC</div><div class="nilai">0,7813</div><div class="kecil">CI 95%: 0,7690 sampai 0,7929</div></div>
+        <div class="ubin"><div class="label">KS</div><div class="nilai">0,4257</div><div class="kecil">CI 95%: 0,4059 sampai 0,4522</div></div>
+        <div class="ubin"><div class="label">Gini</div><div class="nilai">0,5626</div><div class="kecil">Zona hijau Siddiqi, di lantainya</div></div>
         <div class="ubin"><div class="label">Skor Brier</div><div class="nilai">0,1350</div><div class="kecil">Kalibrasi slope 0,9829</div></div>
       </div>
       <p>Model penentu: parameter bawaan, 25 fitur bersih tanpa atribut terlindungi, dilatih pada 21.000 nasabah dan diuji sekali pada 9.000 nasabah.</p>
     </div>
     <div role="tabpanel" id="panel-sc" aria-labelledby="tab-sc" hidden>
       <div class="ubin-baris">
-        <div class="ubin"><div class="label">AUC</div><div class="nilai">0,7354</div><div class="kecil">Empat fitur WOE dari data latih</div></div>
-        <div class="ubin"><div class="label">PR-AUC</div><div class="nilai">0,4935</div><div class="kecil">Pada data uji yang sama</div></div>
-        <div class="ubin"><div class="label">Recall di 0,5</div><div class="nilai">0,3661</div><div class="kecil">Presisi 0,6486</div></div>
+        <div class="ubin"><div class="label">AUC</div><div class="nilai">0,7417</div><div class="kecil">Empat fitur WOE dari data latih</div></div>
+        <div class="ubin"><div class="label">PR-AUC</div><div class="nilai">0,4995</div><div class="kecil">Pada data uji yang sama</div></div>
+        <div class="ubin"><div class="label">Recall di 0,5</div><div class="nilai">0,3687</div><div class="kecil">Presisi 0,6486</div></div>
         <div class="ubin"><div class="label">Skala Poin</div><div class="nilai">PDO 20</div><div class="kecil">Skor 600 pada odds baik 50 banding 1</div></div>
       </div>
       <p>Model penantang: regresi logistik di atas nilai WOE, diskala ke poin dengan faktor 28,8539 dan offset 487,1229. Rata-rata skor nasabah uji 529,0.</p>
@@ -243,7 +243,7 @@
     </details>
     <details>
       <summary>Detail metodologi: audit keadilan</summary>
-      <p>Pada ambang beku 0,30, selisih recall antar jenis kelamin 0,0233 dan selisih FPR 0,0254. Pada pendidikan, selisih recall antar kelompok yang terbaca 0,1224, terutama cerminan laju dasar yang berbeda karena AUC antar kelompok hampir sama. Kelompok berusia 50 sampai 60 tahun adalah segmen terlemah dengan AUC 0,7354. Kelompok kecil (di bawah 100 nasabah atau 30 kejadian) ditandai dan tidak dibaca sebagai bukti kuat.</p>
+      <p>Pada ambang beku 0,30, selisih recall antar jenis kelamin 0,0233 dan selisih FPR 0,0254. Pada pendidikan, selisih recall antar kelompok yang terbaca 0,1224, terutama cerminan laju dasar yang berbeda karena AUC antar kelompok hampir sama. Kelompok berusia 50 sampai 60 tahun adalah segmen terlemah dengan AUC 0,7417. Kelompok kecil (di bawah 100 nasabah atau 30 kejadian) ditandai dan tidak dibaca sebagai bukti kuat.</p>
     </details>
     <details>
       <summary>Detail metodologi: duplikat dan keterbatasan</summary>
@@ -260,12 +260,12 @@
   <div class="kartu muncul">
     <div class="eyebrow">Keputusan yang Dijaga Buktinya</div>
     <h3>Tiga keputusan, tiga bukti</h3>
-    <p><b style="color:var(--glint);">Atribut terlindungi dikeluarkan.</b> Uji ablasi berpasangan menunjukkan selisih AUC model bersih terhadap model penuh sebesar minus 0,0002 (CI 95%: minus 0,0019 sampai 0,0018), jadi atribut itu hanya dipakai untuk mengaudit hasil.</p>
+    <p><b style="color:var(--glint);">Atribut terlindungi dikeluarkan.</b> Uji ablasi berpasangan menunjukkan selisih AUC model bersih terhadap model penuh sebesar minus 0,0013 (CI 95%: minus 0,0019 sampai 0,0018), jadi atribut itu hanya dipakai untuk mengaudit hasil.</p>
     <p><b style="color:var(--glint);">Ambang dibekukan lebih dulu.</b> Ambang 0,05 dan 0,30 diturunkan dari prediksi out-of-fold data latih, bukan dari data uji, supaya angka uji tetap jujur.</p>
-    <p><b style="color:var(--glint);">Keterbatasan diakui terbuka.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6742. Model ini kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini.</p>
+    <p><b style="color:var(--glint);">Keterbatasan diakui terbuka.</b> Pada nasabah yang belum pernah telat, AUC model turun ke 0,6891. Model ini kuat membaca nasabah yang sudah menunggak dan lebih lemah sebagai peringatan dini.</p>
     <div class="ubin-dua">
-      <div class="ubin"><div class="label">Selisih AUC Ablasi</div><div class="nilai">−0,0002</div><div class="kecil">CI 95% memuat nol, biaya nol</div></div>
-      <div class="ubin"><div class="label">AUC Segmen Belum Telat</div><div class="nilai">0,6742</div><div class="kecil">Dari 6.993 nasabah uji di segmen itu</div></div>
+      <div class="ubin"><div class="label">Selisih AUC Ablasi</div><div class="nilai">−0,0013</div><div class="kecil">CI 95% memuat nol, biaya nol</div></div>
+      <div class="ubin"><div class="label">AUC Segmen Belum Telat</div><div class="nilai">0,6891</div><div class="kecil">Dari 6.993 nasabah uji di segmen itu</div></div>
     </div>
   </div>
 
@@ -282,7 +282,7 @@
     <h2>Nilai Nasabah Baru Sekarang</h2>
   </div>
   <div class="kartu muncul">
-    <p>Formulir ini terisi contoh satu nasabah uji berisiko tinggi. Tekan Nilai Nasabah: contoh itu menghasilkan probabilitas 88,2 persen dan keputusan tindakan intensif, dengan catatan analis dari Groq. Ganti nilainya untuk menilai nasabah lain.</p>
+    <p>Formulir ini terisi contoh satu nasabah uji berisiko tinggi. Tekan Nilai Nasabah: contoh itu menghasilkan probabilitas 85,8 persen dan keputusan tindakan intensif, dengan catatan analis dari Groq. Ganti nilainya untuk menilai nasabah lain.</p>
     <iframe src="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app/?embed=true" title="Demo prediksi gagal bayar kartu kredit" loading="lazy"></iframe>
     <div class="aksi">
       <a href="https://credit-card-default-prediction-rek5ubt7gnfvyzaxhdxddv.streamlit.app">Buka demo di Streamlit</a>
@@ -294,7 +294,7 @@
 
   <div class="kartu rekap muncul">
     <div class="eyebrow">Hasil dalam 10 Detik</div>
-    <p>AUC <span class="angka">0,7755</span> · KS <span class="angka">0,4220</span> · Gini <span class="angka">0,5510</span> · Scorecard <span class="angka">0,7354</span> · Demo contoh <span class="angka">88,2%</span> risiko, tindakan intensif.</p>
+    <p>AUC <span class="angka">0,7813</span> · KS <span class="angka">0,4257</span> · Gini <span class="angka">0,5626</span> · Scorecard <span class="angka">0,7417</span> · Demo contoh <span class="angka">85,8%</span> risiko, tindakan intensif.</p>
   </div>
 </section>
 
@@ -306,7 +306,7 @@
   <div class="kartu sumber muncul">
     <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction">Repo GitHub<span>Notebook bersih 01 sampai 06, SQL, kamus data, dan kode demo</span></a>
     <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/blob/main/MODEL_CARD.md">Model Card<span>Dokumentasi model: data, evaluasi, keadilan, dan keterbatasan</span></a>
-    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/releases/tag/v1.0">Release v1.0<span>Artefak model terlatih dan indeks split yang dibekukan</span></a>
+    <a href="https://github.com/Rifqi-Ai/credit-card-default-prediction/releases/tag/v1.1">Release v1.1<span>Artefak model terlatih dan indeks split yang dibekukan</span></a>
     <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Dataset UCI<span>Default of Credit Card Clients, DOI 10.24432/C55S3H, lisensi CC BY 4.0</span></a>
   </div>
 </section>

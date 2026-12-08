@@ -1,8 +1,9 @@
 scikit-learn==1.6.1
 pandas==2.2.3
 numpy==2.4.6
+scipy==1.18.1
 shap==0.54.1
-joblib
-requests
+joblib==1.6.0
+requests==2.34.2
+xlrd==2.0.2
 gradio
-pandas-gbq

@@ -68,6 +68,16 @@ bersaldo tagihan nol tercatat berkode terlambat.
   menjadi target_default.
 - Tidak ada baris dibuang: 30.000 baris sebelum dan sesudah.
 
+## Urutan kanonis v1.1
+
+Sejak rilis v1.1, urutan baris kanonis adalah urutan berkas
+UCI asli: ID 1 sampai 30.000 berurutan sesuai posisi berkas,
+sehingga indeks split beku memetakan ke posisi berkas
+(posisi = ID - 1). Di v1.0 indeks mengacu pada urutan hasil
+baca BigQuery tanpa ORDER BY dan tidak bisa dipetakan kembali
+ke berkas publik; itulah alasan v1.1 dibangun. Isi data kedua
+versi identik, hanya urutan baris yang berbeda.
+
 ## Verifikasi sesi 2 (dari BigQuery)
 
 - nasabah_raw: COUNT = 30.000.
