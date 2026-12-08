@@ -6,4 +6,5 @@ shap==0.54.1
 joblib==1.6.0
 requests==2.34.2
 xlrd==2.0.2
+matplotlib==3.11.2
 gradio
