@@ -249,7 +249,10 @@ if cek:
 with kol_hasil:
     st.subheader("Hasilnya")
     if "hasil" not in st.session_state:
-        st.info("Hasil penilaian muncul di sini sesudah kamu menekan tombol Cek Risiko.")
+        st.markdown(
+            '<div style="border:1px solid rgba(150,150,180,.55);background:rgba(20,8,24,.85);color:#F5F3FF;padding:12px 16px;border-radius:10px">'
+            'Hasil penilaian muncul di sini sesudah kamu menekan tombol Cek Risiko.</div>',
+            unsafe_allow_html=True)
     else:
         proba, keputusan, catatan, sumber, pendorong, pelindung = st.session_state["hasil"]
         kata, warna, segmen_aktif, jenis_kotak, tindakan = tingkat_risiko(proba)
